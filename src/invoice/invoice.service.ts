@@ -18,6 +18,8 @@ export class InvoiceService {
         customerAddress: dto.customerAddress,
         customerId: dto.customerId,
         terms: dto.terms,
+        shippingTerm: dto.shippingTerm,
+        currency: dto.currency,
         items: {
           create: dto.items.map((item) => ({
             description: item.description,
@@ -37,6 +39,8 @@ export class InvoiceService {
       customerAddress: invoice.customerAddress,
       customerId: invoice.customerId,
       terms: invoice.terms,
+      shippingTerm: invoice.shippingTerm,
+      currency: invoice.currency,
       items: invoice.items,
     });
 
@@ -61,6 +65,8 @@ export class InvoiceService {
       customerAddress: invoice.customerAddress,
       customerId: invoice.customerId,
       terms: invoice.terms,
+      shippingTerm: invoice.shippingTerm,
+      currency: invoice.currency,
       items: invoice.items,
     });
 

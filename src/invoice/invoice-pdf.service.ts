@@ -19,6 +19,8 @@ interface InvoiceData {
   customerAddress: string;
   customerId: string;
   terms: string;
+  shippingTerm: string;
+  currency: string;
   items: InvoiceItemData[];
 }
 
@@ -98,7 +100,7 @@ export class InvoicePdfService {
       doc.fillColor('white').font('Helvetica-Bold').fontSize(10);
       doc.text('DESCRIPTION', 55, tableY + 7, { width: 180 });
       doc.text('QTY', 250, tableY + 7, { width: 60, align: 'center' });
-      doc.text('FOB PRICE', 320, tableY + 7, { width: 90, align: 'center' });
+      doc.text(`${invoice.shippingTerm} PRICE`, 320, tableY + 7, { width: 90, align: 'center' });
       doc.text('AMOUNT', 420, tableY + 7, { width: 100, align: 'center' });
 
       let y = tableY + rowHeight;
@@ -136,7 +138,8 @@ export class InvoicePdfService {
       doc.text(total.toFixed(2), 420, y + 7, { width: 100, align: 'right' });
       doc.fillColor('#2f75b5').font('Helvetica-Bold');
       doc.text('TOTAL', 345, y + 50);
-      doc.text(`¥${total.toFixed(2)}`, 420, y + 50, { width: 100, align: 'right' });
+      const sym = invoice.currency === 'Yen' ? '¥' : invoice.currency === 'Dollar' ? '$' : '€';
+      doc.text(`${sym}${total.toFixed(2)}`, 420, y + 50, { width: 100, align: 'right' });
 
       
       const fontSize = 9;
