@@ -41,6 +41,8 @@ export type InvoiceMinAggregateOutputType = {
   customerAddress: string | null
   customerId: string | null
   terms: string | null
+  shippingTerm: string | null
+  currency: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -52,6 +54,8 @@ export type InvoiceMaxAggregateOutputType = {
   customerAddress: string | null
   customerId: string | null
   terms: string | null
+  shippingTerm: string | null
+  currency: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -63,6 +67,8 @@ export type InvoiceCountAggregateOutputType = {
   customerAddress: number
   customerId: number
   terms: number
+  shippingTerm: number
+  currency: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -84,6 +90,8 @@ export type InvoiceMinAggregateInputType = {
   customerAddress?: true
   customerId?: true
   terms?: true
+  shippingTerm?: true
+  currency?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -95,6 +103,8 @@ export type InvoiceMaxAggregateInputType = {
   customerAddress?: true
   customerId?: true
   terms?: true
+  shippingTerm?: true
+  currency?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -106,6 +116,8 @@ export type InvoiceCountAggregateInputType = {
   customerAddress?: true
   customerId?: true
   terms?: true
+  shippingTerm?: true
+  currency?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -204,6 +216,8 @@ export type InvoiceGroupByOutputType = {
   customerAddress: string
   customerId: string
   terms: string
+  shippingTerm: string
+  currency: string
   createdAt: Date
   updatedAt: Date
   _count: InvoiceCountAggregateOutputType | null
@@ -238,6 +252,8 @@ export type InvoiceWhereInput = {
   customerAddress?: Prisma.StringFilter<"Invoice"> | string
   customerId?: Prisma.StringFilter<"Invoice"> | string
   terms?: Prisma.StringFilter<"Invoice"> | string
+  shippingTerm?: Prisma.StringFilter<"Invoice"> | string
+  currency?: Prisma.StringFilter<"Invoice"> | string
   createdAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   items?: Prisma.InvoiceItemListRelationFilter
@@ -250,6 +266,8 @@ export type InvoiceOrderByWithRelationInput = {
   customerAddress?: Prisma.SortOrder
   customerId?: Prisma.SortOrder
   terms?: Prisma.SortOrder
+  shippingTerm?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   items?: Prisma.InvoiceItemOrderByRelationAggregateInput
@@ -265,6 +283,8 @@ export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
   customerAddress?: Prisma.StringFilter<"Invoice"> | string
   customerId?: Prisma.StringFilter<"Invoice"> | string
   terms?: Prisma.StringFilter<"Invoice"> | string
+  shippingTerm?: Prisma.StringFilter<"Invoice"> | string
+  currency?: Prisma.StringFilter<"Invoice"> | string
   createdAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   items?: Prisma.InvoiceItemListRelationFilter
@@ -277,6 +297,8 @@ export type InvoiceOrderByWithAggregationInput = {
   customerAddress?: Prisma.SortOrder
   customerId?: Prisma.SortOrder
   terms?: Prisma.SortOrder
+  shippingTerm?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.InvoiceCountOrderByAggregateInput
@@ -296,6 +318,8 @@ export type InvoiceScalarWhereWithAggregatesInput = {
   customerAddress?: Prisma.StringWithAggregatesFilter<"Invoice"> | string
   customerId?: Prisma.StringWithAggregatesFilter<"Invoice"> | string
   terms?: Prisma.StringWithAggregatesFilter<"Invoice"> | string
+  shippingTerm?: Prisma.StringWithAggregatesFilter<"Invoice"> | string
+  currency?: Prisma.StringWithAggregatesFilter<"Invoice"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Invoice"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Invoice"> | Date | string
 }
@@ -306,6 +330,8 @@ export type InvoiceCreateInput = {
   customerAddress: string
   customerId: string
   terms: string
+  shippingTerm?: string
+  currency?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.InvoiceItemCreateNestedManyWithoutInvoiceInput
@@ -318,6 +344,8 @@ export type InvoiceUncheckedCreateInput = {
   customerAddress: string
   customerId: string
   terms: string
+  shippingTerm?: string
+  currency?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutInvoiceInput
@@ -329,6 +357,8 @@ export type InvoiceUpdateInput = {
   customerAddress?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   terms?: Prisma.StringFieldUpdateOperationsInput | string
+  shippingTerm?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.InvoiceItemUpdateManyWithoutInvoiceNestedInput
@@ -341,6 +371,8 @@ export type InvoiceUncheckedUpdateInput = {
   customerAddress?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   terms?: Prisma.StringFieldUpdateOperationsInput | string
+  shippingTerm?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.InvoiceItemUncheckedUpdateManyWithoutInvoiceNestedInput
@@ -353,6 +385,8 @@ export type InvoiceCreateManyInput = {
   customerAddress: string
   customerId: string
   terms: string
+  shippingTerm?: string
+  currency?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -363,6 +397,8 @@ export type InvoiceUpdateManyMutationInput = {
   customerAddress?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   terms?: Prisma.StringFieldUpdateOperationsInput | string
+  shippingTerm?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -374,6 +410,8 @@ export type InvoiceUncheckedUpdateManyInput = {
   customerAddress?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   terms?: Prisma.StringFieldUpdateOperationsInput | string
+  shippingTerm?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -385,6 +423,8 @@ export type InvoiceCountOrderByAggregateInput = {
   customerAddress?: Prisma.SortOrder
   customerId?: Prisma.SortOrder
   terms?: Prisma.SortOrder
+  shippingTerm?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -400,6 +440,8 @@ export type InvoiceMaxOrderByAggregateInput = {
   customerAddress?: Prisma.SortOrder
   customerId?: Prisma.SortOrder
   terms?: Prisma.SortOrder
+  shippingTerm?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -411,6 +453,8 @@ export type InvoiceMinOrderByAggregateInput = {
   customerAddress?: Prisma.SortOrder
   customerId?: Prisma.SortOrder
   terms?: Prisma.SortOrder
+  shippingTerm?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -460,6 +504,8 @@ export type InvoiceCreateWithoutItemsInput = {
   customerAddress: string
   customerId: string
   terms: string
+  shippingTerm?: string
+  currency?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -471,6 +517,8 @@ export type InvoiceUncheckedCreateWithoutItemsInput = {
   customerAddress: string
   customerId: string
   terms: string
+  shippingTerm?: string
+  currency?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -497,6 +545,8 @@ export type InvoiceUpdateWithoutItemsInput = {
   customerAddress?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   terms?: Prisma.StringFieldUpdateOperationsInput | string
+  shippingTerm?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -508,6 +558,8 @@ export type InvoiceUncheckedUpdateWithoutItemsInput = {
   customerAddress?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   terms?: Prisma.StringFieldUpdateOperationsInput | string
+  shippingTerm?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -550,6 +602,8 @@ export type InvoiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   customerAddress?: boolean
   customerId?: boolean
   terms?: boolean
+  shippingTerm?: boolean
+  currency?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   items?: boolean | Prisma.Invoice$itemsArgs<ExtArgs>
@@ -563,6 +617,8 @@ export type InvoiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   customerAddress?: boolean
   customerId?: boolean
   terms?: boolean
+  shippingTerm?: boolean
+  currency?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["invoice"]>
@@ -574,6 +630,8 @@ export type InvoiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   customerAddress?: boolean
   customerId?: boolean
   terms?: boolean
+  shippingTerm?: boolean
+  currency?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["invoice"]>
@@ -585,11 +643,13 @@ export type InvoiceSelectScalar = {
   customerAddress?: boolean
   customerId?: boolean
   terms?: boolean
+  shippingTerm?: boolean
+  currency?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type InvoiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "invoiceDate" | "customerName" | "customerAddress" | "customerId" | "terms" | "createdAt" | "updatedAt", ExtArgs["result"]["invoice"]>
+export type InvoiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "invoiceDate" | "customerName" | "customerAddress" | "customerId" | "terms" | "shippingTerm" | "currency" | "createdAt" | "updatedAt", ExtArgs["result"]["invoice"]>
 export type InvoiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   items?: boolean | Prisma.Invoice$itemsArgs<ExtArgs>
   _count?: boolean | Prisma.InvoiceCountOutputTypeDefaultArgs<ExtArgs>
@@ -609,6 +669,8 @@ export type $InvoicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     customerAddress: string
     customerId: string
     terms: string
+    shippingTerm: string
+    currency: string
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["invoice"]>
@@ -1041,6 +1103,8 @@ export interface InvoiceFieldRefs {
   readonly customerAddress: Prisma.FieldRef<"Invoice", 'String'>
   readonly customerId: Prisma.FieldRef<"Invoice", 'String'>
   readonly terms: Prisma.FieldRef<"Invoice", 'String'>
+  readonly shippingTerm: Prisma.FieldRef<"Invoice", 'String'>
+  readonly currency: Prisma.FieldRef<"Invoice", 'String'>
   readonly createdAt: Prisma.FieldRef<"Invoice", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Invoice", 'DateTime'>
 }
