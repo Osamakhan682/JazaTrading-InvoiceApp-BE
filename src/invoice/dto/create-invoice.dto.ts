@@ -49,6 +49,14 @@ export class CreateInvoiceDto {
   @IsNotEmpty()
   terms: string;
 
+  @IsString()
+  @IsNotEmpty()
+  shippingTerm: string;
+
+  @IsString()
+  @IsNotEmpty()
+  currency: string;
+
   @IsArray()
   @ArrayMinSize(1)
   @ValidateNested({ each: true })

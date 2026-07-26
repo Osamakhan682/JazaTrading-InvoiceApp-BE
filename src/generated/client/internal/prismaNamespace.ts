@@ -599,6 +599,8 @@ export const InvoiceScalarFieldEnum = {
   customerAddress: 'customerAddress',
   customerId: 'customerId',
   terms: 'terms',
+  shippingTerm: 'shippingTerm',
+  currency: 'currency',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
