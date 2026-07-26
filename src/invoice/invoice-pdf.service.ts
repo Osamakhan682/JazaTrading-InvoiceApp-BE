@@ -92,7 +92,6 @@ export class InvoicePdfService {
       const rowHeight = 24;
       const colBorders = [250, 320, 420];
       const totalRows = Math.max(invoice.items.length, 6);
-      const tableBottom = tableY + rowHeight + totalRows * rowHeight;
 
       doc.fillColor('#2f75b5').rect(50, tableY, 500, rowHeight).fill();
       doc.fillColor('white').font('Helvetica-Bold').fontSize(10);
@@ -103,26 +102,32 @@ export class InvoicePdfService {
 
       let y = tableY + rowHeight;
       let total = 0;
+      const rowPositions = [tableY];
 
       for (let i = 0; i < totalRows; i++) {
+        rowPositions.push(y);
         if (i < invoice.items.length) {
           const item = invoice.items[i];
           total += item.amount;
           doc.fillColor('black').font('Helvetica').fontSize(10);
+          const textH = doc.heightOfString(item.description, { width: 180 });
+          const rowH = Math.max(rowHeight, textH + 14);
           doc.text(item.description, 55, y + 7, { width: 180 });
           doc.text(String(item.qty), 250, y + 7, { width: 60, align: 'center' });
           doc.text(item.fobPrice.toFixed(2), 320, y + 7, { width: 90, align: 'right' });
           doc.text(item.amount.toFixed(2), 420, y + 7, { width: 100, align: 'right' });
+          y += rowH;
+        } else {
+          y += rowHeight;
         }
-        y += rowHeight;
       }
+      rowPositions.push(y);
 
-      let ly = tableY;
-      while (ly <= tableBottom) {
+      for (const ly of rowPositions) {
         doc.moveTo(50, ly).lineTo(550, ly).strokeColor('#cccccc').lineWidth(0.5).stroke();
-        ly += rowHeight;
       }
 
+      const tableBottom = rowPositions[rowPositions.length - 1];
       for (const cx of colBorders) {
         doc.moveTo(cx, tableY).lineTo(cx, tableBottom).strokeColor('#cccccc').lineWidth(0.5).stroke();
       }
