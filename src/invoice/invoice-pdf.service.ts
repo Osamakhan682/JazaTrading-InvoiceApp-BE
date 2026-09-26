@@ -61,14 +61,47 @@ export class InvoicePdfService {
 
       const colX = (index: number) => startX + index * (colW + gap);
 
+      const billToY = Math.max(row2Y + labelH - 15, addressY + 60);
+      const billToX = 50;
+      const billToW = colX(0) - billToX - 6;
+
+      doc.rect(billToX, billToY, colW, labelH).fill('#2f75b5');
+      doc
+        .fillColor('white')
+        .font('Helvetica-Bold')
+        .fontSize(9)
+        .text('BILL TO', billToX + 5, billToY + 4);
+      doc.y = billToY + 19;
+      doc.fillColor('black').font('Helvetica').fontSize(15);
+      doc
+        .text(invoice.customerName, billToX, doc.y, {
+          width: billToW,
+          height: 66,
+          ellipsis: true,
+        })
+        .fontSize(10);
+      invoice.customerAddress.split('\n').forEach((line) =>
+        doc.text(line, billToX, doc.y, {
+          width: billToW,
+          height: 26,
+          ellipsis: true,
+        }),
+      );
+
+      doc.moveDown(0.5);
+
+      const tableY = doc.y + 20;
+      const valueY = rowY + labelH + 3;
+      const valueMaxH = tableY - (row2Y + labelH + 3) - 6;
+
       doc.rect(colX(0), rowY, colW, labelH).fill('#2f75b5');
       doc.rect(colX(1), rowY, colW, labelH).fill('#2f75b5');
       doc.fillColor('white').font('Helvetica-Bold').fontSize(8);
       doc.text('INVOICE #', colX(0), rowY + 4, { width: colW, align: 'center' });
       doc.text('DATE', colX(1), rowY + 4, { width: colW, align: 'center' });
       doc.fillColor('#333').font('Helvetica').fontSize(9);
-      doc.text(String(invoice.id), colX(0), rowY + labelH + 3, { width: colW, align: 'center' });
-      doc.text(invoice.invoiceDate, colX(1), rowY + labelH + 3, { width: colW, align: 'center' });
+      doc.text(String(invoice.id), colX(0), valueY, { width: colW, align: 'center' });
+      doc.text(invoice.invoiceDate, colX(1), valueY, { width: colW, align: 'center' });
 
       doc.rect(colX(0), row2Y, colW, labelH).fill('#2f75b5');
       doc.rect(colX(1), row2Y, colW, labelH).fill('#2f75b5');
@@ -76,21 +109,19 @@ export class InvoicePdfService {
       doc.text('CUSTOMER ID', colX(0), row2Y + 4, { width: colW, align: 'center' });
       doc.text('TERMS', colX(1), row2Y + 4, { width: colW, align: 'center' });
       doc.fillColor('#333').font('Helvetica').fontSize(9);
-      doc.text(invoice.customerId, colX(0), row2Y + labelH + 3, { width: colW, align: 'center' });
-      doc.text(invoice.terms, colX(1), row2Y + labelH + 3, { width: colW, align: 'center' });
+      doc.text(invoice.customerId, colX(0), row2Y + labelH + 3, {
+        width: colW,
+        align: 'center',
+        height: valueMaxH,
+        ellipsis: true,
+      });
+      doc.text(invoice.terms, colX(1), row2Y + labelH + 3, {
+        width: colW,
+        align: 'center',
+        height: valueMaxH,
+        ellipsis: true,
+      });
 
-      const billToY = Math.max(row2Y + labelH - 15, addressY + 60);
-
-      doc.rect(50, billToY, colW, labelH).fill('#2f75b5');
-      doc.fillColor('white').font('Helvetica-Bold').fontSize(9).text('BILL TO', 55, billToY + 4);
-      doc.y = billToY + 19;
-      doc.fillColor('black').font('Helvetica').fontSize(15);
-      doc.text(invoice.customerName).fontSize(10);
-      invoice.customerAddress.split('\n').forEach((line) => doc.text(line));
-
-      doc.moveDown(0.5);
-
-      const tableY = doc.y + 20;
       const rowHeight = 24;
       const colBorders = [250, 320, 420];
       const totalRows = Math.max(invoice.items.length, 6);
